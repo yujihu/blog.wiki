@@ -127,3 +127,34 @@ const FancyInput = React.forwardRef((props, ref) => {
 });
 ```
 渲染 `<FancyInput ref={inputRef} />` 的父组件可以调用 `inputRef.current.focus()`。
+
+### 非受控组件
+通常情况下，我们使用`受控组件`来处理表单数据。在一个`受控组件`中，表单数据是由React组件来管理的。而`非受控组件`的数据是由DOM节点来控制的。
+
+在使用`非受控组件`时，我们可以使用ref来从DOM节点中获取表单数据：
+```javascript
+class NameForm extends React.Component {
+  constructor(props) {
+    super(props);
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.input = React.createRef();
+  }
+
+  handleSubmit(event) {
+    alert('A name was submitted: ' + this.input.current.value);
+    event.preventDefault();
+  }
+
+  render() {
+    return (
+      <form onSubmit={this.handleSubmit}>
+        <label>
+          Name:
+          <input type="text" ref={this.input} />
+        </label>
+        <input type="submit" value="Submit" />
+      </form>
+    );
+  }
+}
+```
