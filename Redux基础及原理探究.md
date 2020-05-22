@@ -1,5 +1,5 @@
 ### 1.核心概念
-- state：应用的状态，属性结构，可以囊括很多子state。
+- state：应用的状态，树形结构，可以囊括很多子state。
 - action：想要更改state中的数据，需要发起（dispatch）一个action。action是一个对象，描述了state的变化。按照约定，action具有type属性来描述它的类型。
 - reducer：根据action的描述来修改state。
 - dispatch：发起action的函数。
@@ -72,6 +72,9 @@ compose(...functions)
 #### 3.1 createStore
 ```javascript
 export default function createStore(reducer, preloadedState, enhancer) {
+  if (typeof reducer !== 'function') {
+    throw new Error('Expected the reducer to be a function.')
+  }
   // 如果传递给preloadedState的是一个函数的话，那么它就是一个enhancer
   if (typeof preloadedState === 'function') {
     enhancer = preloadedState
